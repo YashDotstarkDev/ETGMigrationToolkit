@@ -1,0 +1,980 @@
+{
+  "format": 1,
+  "restore": {
+    "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.CLI\\Migration.Tool.CLI.csproj": {}
+  },
+  "projects": {
+    "E:\\2026\\Projects\\KenticoMigrationToolkit\\KVA\\Migration.Tool.Source\\Migration.Tool.Source.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "E:\\2026\\Projects\\KenticoMigrationToolkit\\KVA\\Migration.Tool.Source\\Migration.Tool.Source.csproj",
+        "projectName": "Migration.Tool.Source",
+        "projectPath": "E:\\2026\\Projects\\KenticoMigrationToolkit\\KVA\\Migration.Tool.Source\\Migration.Tool.Source.csproj",
+        "packagesPath": "C:\\Users\\saksh\\.nuget\\packages\\",
+        "outputPath": "E:\\2026\\Projects\\KenticoMigrationToolkit\\KVA\\Migration.Tool.Source\\obj\\",
+        "projectStyle": "PackageReference",
+        "fallbackFolders": [
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+        ],
+        "configFilePaths": [
+          "C:\\Users\\saksh\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0"
+        ],
+        "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "C:\\Program Files\\dotnet\\library-packs": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0": {
+            "framework": "net8.0",
+            "targetAlias": "net8.0",
+            "projectReferences": {
+              "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.Common\\Migration.Tool.Common.csproj": {
+                "projectPath": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.Common\\Migration.Tool.Common.csproj"
+              },
+              "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.KXP.Api\\Migration.Tool.KXP.Api.csproj": {
+                "projectPath": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.KXP.Api\\Migration.Tool.KXP.Api.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        }
+      },
+      "frameworks": {
+        "net8.0": {
+          "framework": "net8.0",
+          "targetAlias": "net8.0",
+          "dependencies": {
+            "MediatR": {
+              "target": "Package",
+              "version": "[12.4.1, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.403/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.CLI\\Migration.Tool.CLI.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.CLI\\Migration.Tool.CLI.csproj",
+        "projectName": "Migration.Tool.CLI",
+        "projectPath": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.CLI\\Migration.Tool.CLI.csproj",
+        "packagesPath": "C:\\Users\\saksh\\.nuget\\packages\\",
+        "outputPath": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.CLI\\obj\\",
+        "projectStyle": "PackageReference",
+        "fallbackFolders": [
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+        ],
+        "configFilePaths": [
+          "C:\\Users\\saksh\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0"
+        ],
+        "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "C:\\Program Files\\dotnet\\library-packs": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0": {
+            "framework": "net8.0",
+            "targetAlias": "net8.0",
+            "projectReferences": {
+              "E:\\2026\\Projects\\KenticoMigrationToolkit\\KVA\\Migration.Tool.Source\\Migration.Tool.Source.csproj": {
+                "projectPath": "E:\\2026\\Projects\\KenticoMigrationToolkit\\KVA\\Migration.Tool.Source\\Migration.Tool.Source.csproj"
+              },
+              "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.Common\\Migration.Tool.Common.csproj": {
+                "projectPath": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.Common\\Migration.Tool.Common.csproj"
+              },
+              "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.Core.K11\\Migration.Tool.Core.K11.csproj": {
+                "projectPath": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.Core.K11\\Migration.Tool.Core.K11.csproj"
+              },
+              "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.Core.KX12\\Migration.Tool.Core.KX12.csproj": {
+                "projectPath": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.Core.KX12\\Migration.Tool.Core.KX12.csproj"
+              },
+              "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.Core.KX13\\Migration.Tool.Core.KX13.csproj": {
+                "projectPath": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.Core.KX13\\Migration.Tool.Core.KX13.csproj"
+              },
+              "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.Extensions\\Migration.Tool.Extensions.csproj": {
+                "projectPath": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.Extensions\\Migration.Tool.Extensions.csproj"
+              },
+              "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.K11\\Migration.Tool.K11.csproj": {
+                "projectPath": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.K11\\Migration.Tool.K11.csproj"
+              },
+              "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.KX12\\Migration.Tool.KX12.csproj": {
+                "projectPath": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.KX12\\Migration.Tool.KX12.csproj"
+              },
+              "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.KX13\\Migration.Tool.KX13.csproj": {
+                "projectPath": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.KX13\\Migration.Tool.KX13.csproj"
+              },
+              "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.KXP.Api\\Migration.Tool.KXP.Api.csproj": {
+                "projectPath": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.KXP.Api\\Migration.Tool.KXP.Api.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        }
+      },
+      "frameworks": {
+        "net8.0": {
+          "framework": "net8.0",
+          "targetAlias": "net8.0",
+          "dependencies": {
+            "MediatR": {
+              "target": "Package",
+              "version": "[12.4.1, )"
+            },
+            "Microsoft.Extensions.Configuration.Json": {
+              "target": "Package",
+              "version": "[8.0.1, )"
+            },
+            "Microsoft.Extensions.Logging": {
+              "target": "Package",
+              "version": "[8.0.1, )"
+            },
+            "Microsoft.Extensions.Logging.Console": {
+              "target": "Package",
+              "version": "[8.0.1, )"
+            },
+            "Serilog.Extensions.Logging.File": {
+              "target": "Package",
+              "version": "[3.0.0, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.403/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.Common\\Migration.Tool.Common.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.Common\\Migration.Tool.Common.csproj",
+        "projectName": "Migration.Tool.Common",
+        "projectPath": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.Common\\Migration.Tool.Common.csproj",
+        "packagesPath": "C:\\Users\\saksh\\.nuget\\packages\\",
+        "outputPath": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.Common\\obj\\",
+        "projectStyle": "PackageReference",
+        "fallbackFolders": [
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+        ],
+        "configFilePaths": [
+          "C:\\Users\\saksh\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0"
+        ],
+        "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "C:\\Program Files\\dotnet\\library-packs": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0": {
+            "framework": "net8.0",
+            "targetAlias": "net8.0",
+            "projectReferences": {}
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        }
+      },
+      "frameworks": {
+        "net8.0": {
+          "framework": "net8.0",
+          "targetAlias": "net8.0",
+          "dependencies": {
+            "HtmlAgilityPack": {
+              "target": "Package",
+              "version": "[1.12.4, )"
+            },
+            "Kentico.Xperience.UMT": {
+              "target": "Package",
+              "version": "[4.4.1, )"
+            },
+            "MediatR": {
+              "target": "Package",
+              "version": "[12.4.1, )"
+            },
+            "Microsoft.Extensions.Configuration.Abstractions": {
+              "target": "Package",
+              "version": "[8.0.0, )"
+            },
+            "Microsoft.Extensions.Logging": {
+              "target": "Package",
+              "version": "[8.0.1, )"
+            },
+            "Newtonsoft.Json": {
+              "target": "Package",
+              "version": "[13.0.4, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.403/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.Core.K11\\Migration.Tool.Core.K11.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.Core.K11\\Migration.Tool.Core.K11.csproj",
+        "projectName": "Migration.Tool.Core.K11",
+        "projectPath": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.Core.K11\\Migration.Tool.Core.K11.csproj",
+        "packagesPath": "C:\\Users\\saksh\\.nuget\\packages\\",
+        "outputPath": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.Core.K11\\obj\\",
+        "projectStyle": "PackageReference",
+        "fallbackFolders": [
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+        ],
+        "configFilePaths": [
+          "C:\\Users\\saksh\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0"
+        ],
+        "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "C:\\Program Files\\dotnet\\library-packs": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0": {
+            "framework": "net8.0",
+            "targetAlias": "net8.0",
+            "projectReferences": {
+              "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.Common\\Migration.Tool.Common.csproj": {
+                "projectPath": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.Common\\Migration.Tool.Common.csproj"
+              },
+              "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.K11\\Migration.Tool.K11.csproj": {
+                "projectPath": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.K11\\Migration.Tool.K11.csproj"
+              },
+              "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.KXP.Api\\Migration.Tool.KXP.Api.csproj": {
+                "projectPath": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.KXP.Api\\Migration.Tool.KXP.Api.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        }
+      },
+      "frameworks": {
+        "net8.0": {
+          "framework": "net8.0",
+          "targetAlias": "net8.0",
+          "dependencies": {
+            "MediatR": {
+              "target": "Package",
+              "version": "[12.4.1, )"
+            },
+            "Newtonsoft.Json": {
+              "target": "Package",
+              "version": "[13.0.4, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.403/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.Core.KX12\\Migration.Tool.Core.KX12.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.Core.KX12\\Migration.Tool.Core.KX12.csproj",
+        "projectName": "Migration.Tool.Core.KX12",
+        "projectPath": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.Core.KX12\\Migration.Tool.Core.KX12.csproj",
+        "packagesPath": "C:\\Users\\saksh\\.nuget\\packages\\",
+        "outputPath": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.Core.KX12\\obj\\",
+        "projectStyle": "PackageReference",
+        "fallbackFolders": [
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+        ],
+        "configFilePaths": [
+          "C:\\Users\\saksh\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0"
+        ],
+        "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "C:\\Program Files\\dotnet\\library-packs": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0": {
+            "framework": "net8.0",
+            "targetAlias": "net8.0",
+            "projectReferences": {
+              "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.Common\\Migration.Tool.Common.csproj": {
+                "projectPath": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.Common\\Migration.Tool.Common.csproj"
+              },
+              "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.KX12\\Migration.Tool.KX12.csproj": {
+                "projectPath": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.KX12\\Migration.Tool.KX12.csproj"
+              },
+              "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.KXP.Api\\Migration.Tool.KXP.Api.csproj": {
+                "projectPath": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.KXP.Api\\Migration.Tool.KXP.Api.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        }
+      },
+      "frameworks": {
+        "net8.0": {
+          "framework": "net8.0",
+          "targetAlias": "net8.0",
+          "dependencies": {
+            "MediatR": {
+              "target": "Package",
+              "version": "[12.4.1, )"
+            },
+            "Newtonsoft.Json": {
+              "target": "Package",
+              "version": "[13.0.4, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.403/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.Core.KX13\\Migration.Tool.Core.KX13.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.Core.KX13\\Migration.Tool.Core.KX13.csproj",
+        "projectName": "Migration.Tool.Core.KX13",
+        "projectPath": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.Core.KX13\\Migration.Tool.Core.KX13.csproj",
+        "packagesPath": "C:\\Users\\saksh\\.nuget\\packages\\",
+        "outputPath": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.Core.KX13\\obj\\",
+        "projectStyle": "PackageReference",
+        "fallbackFolders": [
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+        ],
+        "configFilePaths": [
+          "C:\\Users\\saksh\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0"
+        ],
+        "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "C:\\Program Files\\dotnet\\library-packs": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0": {
+            "framework": "net8.0",
+            "targetAlias": "net8.0",
+            "projectReferences": {
+              "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.Common\\Migration.Tool.Common.csproj": {
+                "projectPath": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.Common\\Migration.Tool.Common.csproj"
+              },
+              "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.KX13\\Migration.Tool.KX13.csproj": {
+                "projectPath": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.KX13\\Migration.Tool.KX13.csproj"
+              },
+              "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.KXP.Api\\Migration.Tool.KXP.Api.csproj": {
+                "projectPath": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.KXP.Api\\Migration.Tool.KXP.Api.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        }
+      },
+      "frameworks": {
+        "net8.0": {
+          "framework": "net8.0",
+          "targetAlias": "net8.0",
+          "dependencies": {
+            "MediatR": {
+              "target": "Package",
+              "version": "[12.4.1, )"
+            },
+            "Newtonsoft.Json": {
+              "target": "Package",
+              "version": "[13.0.4, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.403/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.Extensions\\Migration.Tool.Extensions.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.Extensions\\Migration.Tool.Extensions.csproj",
+        "projectName": "Migration.Tool.Extensions",
+        "projectPath": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.Extensions\\Migration.Tool.Extensions.csproj",
+        "packagesPath": "C:\\Users\\saksh\\.nuget\\packages\\",
+        "outputPath": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.Extensions\\obj\\",
+        "projectStyle": "PackageReference",
+        "fallbackFolders": [
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+        ],
+        "configFilePaths": [
+          "C:\\Users\\saksh\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0"
+        ],
+        "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "C:\\Program Files\\dotnet\\library-packs": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0": {
+            "framework": "net8.0",
+            "targetAlias": "net8.0",
+            "projectReferences": {
+              "E:\\2026\\Projects\\KenticoMigrationToolkit\\KVA\\Migration.Tool.Source\\Migration.Tool.Source.csproj": {
+                "projectPath": "E:\\2026\\Projects\\KenticoMigrationToolkit\\KVA\\Migration.Tool.Source\\Migration.Tool.Source.csproj"
+              },
+              "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.KXP.Api\\Migration.Tool.KXP.Api.csproj": {
+                "projectPath": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.KXP.Api\\Migration.Tool.KXP.Api.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        }
+      },
+      "frameworks": {
+        "net8.0": {
+          "framework": "net8.0",
+          "targetAlias": "net8.0",
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.403/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.K11\\Migration.Tool.K11.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.K11\\Migration.Tool.K11.csproj",
+        "projectName": "Migration.Tool.K11",
+        "projectPath": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.K11\\Migration.Tool.K11.csproj",
+        "packagesPath": "C:\\Users\\saksh\\.nuget\\packages\\",
+        "outputPath": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.K11\\obj\\",
+        "projectStyle": "PackageReference",
+        "fallbackFolders": [
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+        ],
+        "configFilePaths": [
+          "C:\\Users\\saksh\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0"
+        ],
+        "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "C:\\Program Files\\dotnet\\library-packs": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0": {
+            "framework": "net8.0",
+            "targetAlias": "net8.0",
+            "projectReferences": {
+              "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.Common\\Migration.Tool.Common.csproj": {
+                "projectPath": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.Common\\Migration.Tool.Common.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        }
+      },
+      "frameworks": {
+        "net8.0": {
+          "framework": "net8.0",
+          "targetAlias": "net8.0",
+          "dependencies": {
+            "Microsoft.EntityFrameworkCore.Design": {
+              "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[8.0.10, )"
+            },
+            "Microsoft.EntityFrameworkCore.SqlServer": {
+              "target": "Package",
+              "version": "[8.0.10, )"
+            },
+            "Microsoft.EntityFrameworkCore.Tools": {
+              "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[8.0.10, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.403/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.KX12\\Migration.Tool.KX12.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.KX12\\Migration.Tool.KX12.csproj",
+        "projectName": "Migration.Tool.KX12",
+        "projectPath": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.KX12\\Migration.Tool.KX12.csproj",
+        "packagesPath": "C:\\Users\\saksh\\.nuget\\packages\\",
+        "outputPath": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.KX12\\obj\\",
+        "projectStyle": "PackageReference",
+        "fallbackFolders": [
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+        ],
+        "configFilePaths": [
+          "C:\\Users\\saksh\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0"
+        ],
+        "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "C:\\Program Files\\dotnet\\library-packs": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0": {
+            "framework": "net8.0",
+            "targetAlias": "net8.0",
+            "projectReferences": {
+              "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.Common\\Migration.Tool.Common.csproj": {
+                "projectPath": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.Common\\Migration.Tool.Common.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        }
+      },
+      "frameworks": {
+        "net8.0": {
+          "framework": "net8.0",
+          "targetAlias": "net8.0",
+          "dependencies": {
+            "Microsoft.EntityFrameworkCore.Design": {
+              "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[8.0.10, )"
+            },
+            "Microsoft.EntityFrameworkCore.SqlServer": {
+              "target": "Package",
+              "version": "[8.0.10, )"
+            },
+            "Microsoft.EntityFrameworkCore.Tools": {
+              "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[8.0.10, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.403/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.KX13\\Migration.Tool.KX13.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.KX13\\Migration.Tool.KX13.csproj",
+        "projectName": "Migration.Tool.KX13",
+        "projectPath": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.KX13\\Migration.Tool.KX13.csproj",
+        "packagesPath": "C:\\Users\\saksh\\.nuget\\packages\\",
+        "outputPath": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.KX13\\obj\\",
+        "projectStyle": "PackageReference",
+        "fallbackFolders": [
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+        ],
+        "configFilePaths": [
+          "C:\\Users\\saksh\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0"
+        ],
+        "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "C:\\Program Files\\dotnet\\library-packs": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0": {
+            "framework": "net8.0",
+            "targetAlias": "net8.0",
+            "projectReferences": {
+              "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.Common\\Migration.Tool.Common.csproj": {
+                "projectPath": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.Common\\Migration.Tool.Common.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        }
+      },
+      "frameworks": {
+        "net8.0": {
+          "framework": "net8.0",
+          "targetAlias": "net8.0",
+          "dependencies": {
+            "Microsoft.EntityFrameworkCore.Design": {
+              "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[8.0.10, )"
+            },
+            "Microsoft.EntityFrameworkCore.SqlServer": {
+              "target": "Package",
+              "version": "[8.0.10, )"
+            },
+            "Microsoft.EntityFrameworkCore.Tools": {
+              "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[8.0.10, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.403/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.KXP.Api\\Migration.Tool.KXP.Api.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.KXP.Api\\Migration.Tool.KXP.Api.csproj",
+        "projectName": "Migration.Tool.KXP.Api",
+        "projectPath": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.KXP.Api\\Migration.Tool.KXP.Api.csproj",
+        "packagesPath": "C:\\Users\\saksh\\.nuget\\packages\\",
+        "outputPath": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.KXP.Api\\obj\\",
+        "projectStyle": "PackageReference",
+        "fallbackFolders": [
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+        ],
+        "configFilePaths": [
+          "C:\\Users\\saksh\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0"
+        ],
+        "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "C:\\Program Files\\dotnet\\library-packs": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0": {
+            "framework": "net8.0",
+            "targetAlias": "net8.0",
+            "projectReferences": {
+              "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.Common\\Migration.Tool.Common.csproj": {
+                "projectPath": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.Common\\Migration.Tool.Common.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        }
+      },
+      "frameworks": {
+        "net8.0": {
+          "framework": "net8.0",
+          "targetAlias": "net8.0",
+          "dependencies": {
+            "Kentico.Xperience.Admin": {
+              "target": "Package",
+              "version": "[31.7.2, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.403/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    }
+  }
+}
