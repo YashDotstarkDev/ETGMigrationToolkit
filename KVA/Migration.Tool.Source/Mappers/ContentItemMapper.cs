@@ -90,122 +90,315 @@ public class ContentItemMapper(
     private const string CLASS_FIELD_CONTROL_NAME = "controlname";
     private static readonly Dictionary<string, string?> cultureToLanguageNameCache = new(StringComparer.OrdinalIgnoreCase);
 
-    private readonly object hierarchyNamesLock = new();
-    private Dictionary<(int NodeId, string Culture), string>? hierarchyDisplayNames;
+    // ---------------------------------------------------------------------------------------------
+    // Custom: "Parent Page - Item" display names for migrated reusable content items.
+    //
+    // For source classes listed in HierarchyDisplayNameClasses:
+    //  - An item used on exactly one page is named "<page name> - <item name>". In a normal tree
+    //    that page is the item's parent.
+    //  - An item used on more than one page keeps its own name, because one display name cannot
+    //    describe several pages. "Used on" means any of: its tree parent page, the parent page of
+    //    every K13 linked page pointing to it, and every page relating to it via CMS_Relationship
+    //    (related pages / Pages fields). The same page is counted once.
+    //  - An item used on no page keeps its own name.
+    //  - Names fit the 100-character limit; the parent part is shortened first.
+    //  - Duplicate results are logged, never changed automatically.
+    // Only ContentItemLanguageMetadataDisplayName is affected. GUIDs and references are not.
+    // ---------------------------------------------------------------------------------------------
+    private const string ParentItemNameSeparator = " - ";
+    private const string ParentItemNameEllipsis = "…";
+    private const int ParentItemNameMinimumParentLength = 15;
 
-    private sealed record HierarchyNameNode(int Id, int? ParentId, int SiteId, string ClassName,
-        string Name, string Path, int? LinkedNodeId);
+    private readonly object parentItemNamePlanLock = new();
+    private ParentItemNamePlan? parentItemNamePlan;
 
-    private string GetHierarchyDisplayName(ICmsTree node, ICmsDocument document)
+    private sealed record ParentItemNameNode(int NodeId, int? ParentId, int SiteId, string ClassName,
+        string NodeName, string AliasPath, int? LinkedNodeId);
+
+    private sealed record ParentItemNameRelationship(int LeftNodeId, int RightNodeId);
+
+    private enum ParentItemNameOutcome
     {
-        lock (hierarchyNamesLock)
-        {
-            hierarchyDisplayNames ??= BuildHierarchyDisplayNames();
-        }
-
-        return hierarchyDisplayNames.TryGetValue((node.NodeID, document.DocumentCulture.ToUpperInvariant()), out var name)
-            ? name
-            : document.DocumentName.Truncate(FieldConstants.ContentItemLanguageMetadataDisplayNameColumnSize);
+        Renamed,
+        KeptSharedItem,
+        KeptNoPage,
+        KeptInvalidLink
     }
 
-    private Dictionary<(int NodeId, string Culture), string> BuildHierarchyDisplayNames()
+    private sealed record ParentItemNameDecision(int NodeId, string Culture, string AliasPath,
+        ParentItemNameOutcome Outcome, string? DisplayName, IReadOnlyList<int> UsedOnPageNodeIds);
+
+    private sealed record ParentItemNamePlan(
+        Dictionary<(int NodeId, string Culture), string> DisplayNames,
+        List<ParentItemNameDecision> Decisions,
+        List<List<ParentItemNameDecision>> DuplicateGroups,
+        List<string> MissingClasses)
     {
-        var result = new Dictionary<(int NodeId, string Culture), string>();
-        var classes = (configuration.HierarchyDisplayNameClasses ?? "")
-            .Split([',', ';', '|'], StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
-            .ToHashSet(StringComparer.OrdinalIgnoreCase);
-        if (classes.Count == 0)
+        public static ParentItemNamePlan Empty() => new([], [], [], []);
+    }
+
+    private string GetReusableItemDisplayName(ICmsTree cmsTree, ICmsDocument cmsDocument)
+    {
+        ParentItemNamePlan plan;
+        lock (parentItemNamePlanLock)
         {
-            return result;
+            plan = parentItemNamePlan ??= LoadParentItemNamePlan();
         }
 
-        var siteIds = modelFacade.GetMigratedSites().Select(x => x.SiteID).ToHashSet();
+        return plan.DisplayNames.TryGetValue((cmsTree.NodeID, cmsDocument.DocumentCulture.ToUpperInvariant()), out string? displayName)
+            ? displayName
+            : cmsDocument.DocumentName.Truncate(FieldConstants.ContentItemLanguageMetadataDisplayNameColumnSize);
+    }
+
+    private ParentItemNamePlan LoadParentItemNamePlan()
+    {
+        var classNames = (configuration.HierarchyDisplayNameClasses ?? "")
+            .Split(new[] { ',', ';', '|' }, StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+            .ToHashSet(StringComparer.OrdinalIgnoreCase);
+        if (classNames.Count == 0)
+        {
+            return ParentItemNamePlan.Empty();
+        }
+
+        // Compact bulk reads (names and IDs only), done once per mapper instance.
+        var migratedSiteIds = modelFacade.GetMigratedSites().Select(x => x.SiteID).ToHashSet();
         var nodes = modelFacade.Select(
             "SELECT t.NodeID, t.NodeParentID, t.NodeSiteID, c.ClassName, t.NodeName, t.NodeAliasPath, t.NodeLinkedNodeID " +
             "FROM CMS_Tree t INNER JOIN CMS_Class c ON c.ClassID = t.NodeClassID",
-            (reader, _) => new HierarchyNameNode(reader.GetInt32(0), reader.IsDBNull(1) ? null : reader.GetInt32(1),
-                reader.GetInt32(2), reader.GetString(3), reader.GetString(4), reader.GetString(5),
+            (reader, _) => new ParentItemNameNode(
+                reader.GetInt32(0),
+                reader.IsDBNull(1) ? null : reader.GetInt32(1),
+                reader.GetInt32(2),
+                reader.IsDBNull(3) ? "" : reader.GetString(3),
+                reader.IsDBNull(4) ? "" : reader.GetString(4),
+                reader.IsDBNull(5) ? "" : reader.GetString(5),
                 reader.IsDBNull(6) ? null : reader.GetInt32(6)))
-            .ToDictionary(x => x.Id);
+            .ToList();
 
-        var missingClasses = classes.Except(nodes.Values.Select(x => x.ClassName), StringComparer.OrdinalIgnoreCase).ToArray();
-        if (missingClasses.Length > 0)
+        var documentNames = new Dictionary<(int NodeId, string Culture), string>();
+        foreach (var (nodeId, culture, name) in modelFacade.Select(
+                     "SELECT DocumentNodeID, DocumentCulture, DocumentName FROM CMS_Document",
+                     (reader, _) => (reader.GetInt32(0), reader.GetString(1), reader.IsDBNull(2) ? "" : reader.GetString(2))))
         {
-            logger.LogWarning("Hierarchy naming: no source nodes found for configured classes {Classes}. Verify source class code names.",
-                string.Join(", ", missingClasses));
+            documentNames.TryAdd((nodeId, culture.ToUpperInvariant()), name);
         }
 
-        // Load only names, node IDs, and cultures, rather than full document bodies or versions.
-        var documentNames = modelFacade.Select(
-            "SELECT DocumentNodeID, DocumentCulture, DocumentName FROM CMS_Document",
-            (reader, _) => (NodeId: reader.GetInt32(0), Culture: reader.GetString(1).ToUpperInvariant(), Name: reader.GetString(2)))
-            .ToDictionary(x => (x.NodeId, x.Culture), x => x.Name);
-        var culturesByNode = documentNames.Keys.ToLookup(x => x.NodeId, x => x.Culture);
+        // Related pages (including K13 "Pages" fields) that point at an item count as pages using it.
+        var relationships = modelFacade.Select(
+                "SELECT LeftNodeID, RightNodeID FROM CMS_Relationship",
+                (reader, _) => new ParentItemNameRelationship(reader.GetInt32(0), reader.GetInt32(1)))
+            .ToList();
 
-        string GetSourceName(HierarchyNameNode node, string culture) =>
-            documentNames.TryGetValue((node.Id, culture), out var name) && !string.IsNullOrWhiteSpace(name)
-                ? NormalizeHierarchyName(name)
-                : NormalizeHierarchyName(node.Name);
-
-        foreach (var node in nodes.Values.Where(x => siteIds.Contains(x.SiteId) && classes.Contains(x.ClassName)).OrderBy(x => x.Id))
-        {
-            // Materialized linked pages use documents of the linked-to node, but the
-            // hierarchy and source identity of the link's own location.
-            var documentNode = node;
-            var linkedVisited = new HashSet<int> { node.Id };
-            while (documentNode.LinkedNodeId is int linkedId)
-            {
-                if (!linkedVisited.Add(linkedId) || !nodes.TryGetValue(linkedId, out var linkedNode)
-                    || linkedNode.SiteId != node.SiteId)
-                {
-                    throw new InvalidOperationException($"Hierarchy naming: invalid linked-page chain at source node {node.Id}.");
-                }
-                documentNode = linkedNode;
-            }
-
-            foreach (var culture in culturesByNode[documentNode.Id])
-            {
-                // The source parent is the owner used by the direct-child selector mapping.
-                // Never walk grandparents or infer an owner from arbitrary selector usage.
-                string? parentName = null;
-                if (node.ParentId is int parentId && nodes.TryGetValue(parentId, out var parent)
-                    && parent.Id != node.Id && parent.SiteId == node.SiteId)
-                {
-                    if (parent.Path != "/")
-                    {
-                        parentName = GetSourceName(parent, culture);
-                    }
-                }
-                else
-                {
-                    logger.LogWarning("Parent naming: parent missing or invalid for NodeID={NodeId}, Path={Path}. Keeping the item name only.",
-                        node.Id, node.Path);
-                }
-
-                string displayName = RenderParentDisplayName(parentName, GetSourceName(documentNode, culture));
-                result.Add((node.Id, culture), displayName);
-                logger.LogInformation("Parent name plan: NodeID={NodeId}, Culture={Culture}, SourcePath={Path}, DisplayName={DisplayName}",
-                    node.Id, culture, node.Path, displayName);
-            }
-        }
-
-        // Repeated parent/item pairs are allowed. Report them without lengthening names.
-        foreach (var cultureGroup in result.GroupBy(x => x.Key.Culture))
-        {
-            foreach (var duplicate in cultureGroup.GroupBy(x => x.Value, StringComparer.OrdinalIgnoreCase).Where(x => x.Count() > 1))
-            {
-                logger.LogWarning("Parent naming: duplicate display name {DisplayName}, Culture={Culture}, NodeIDs={NodeIds}. Names retained as requested.",
-                    duplicate.Key, cultureGroup.Key, string.Join(", ", duplicate.Select(x => x.Key.NodeId).OrderBy(x => x)));
-            }
-        }
-        logger.LogInformation("Parent name plan prepared for {Count} source node/language pairs.", result.Count);
-        return result;
+        var plan = BuildParentItemNamePlan(classNames, migratedSiteIds, nodes, documentNames, relationships,
+            FieldConstants.ContentItemLanguageMetadataDisplayNameColumnSize);
+        LogParentItemNamePlan(plan);
+        return plan;
     }
 
-    private static string NormalizeHierarchyName(string value) =>
-        string.Join(" ", value.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries));
+    private static ParentItemNamePlan BuildParentItemNamePlan(
+        HashSet<string> classNames,
+        HashSet<int> migratedSiteIds,
+        List<ParentItemNameNode> sourceNodes,
+        Dictionary<(int NodeId, string Culture), string> documentNames,
+        List<ParentItemNameRelationship> relationships,
+        int maxLength)
+    {
+        var nodes = sourceNodes.ToDictionary(x => x.NodeId);
 
-    private static string TakeHierarchyText(string value, int length)
+        var missingClasses = classNames
+            .Except(nodes.Values.Select(x => x.ClassName), StringComparer.OrdinalIgnoreCase)
+            .OrderBy(x => x, StringComparer.OrdinalIgnoreCase)
+            .ToList();
+
+        var culturesByNode = documentNames.Keys.ToLookup(x => x.NodeId, x => x.Culture);
+
+        // NodeID of a K13 linked page target -> the pages (locations) where links to it appear.
+        var linkLocationsByTarget = nodes.Values
+            .Where(x => x.LinkedNodeId is > 0)
+            .ToLookup(x => x.LinkedNodeId!.Value, x => GetParentItemPageNodeId(x.ParentId, nodes) ?? x.NodeId);
+
+        // NodeID of a related item -> pages that relate to it.
+        var relatingPagesByItem = relationships
+            .Where(x => x.LeftNodeId != x.RightNodeId)
+            .ToLookup(x => x.RightNodeId, x => x.LeftNodeId);
+
+        var decisions = new List<ParentItemNameDecision>();
+        var displayNames = new Dictionary<(int NodeId, string Culture), string>();
+
+        var candidates = nodes.Values
+            .Where(x => migratedSiteIds.Contains(x.SiteId) && classNames.Contains(x.ClassName))
+            .OrderBy(x => x.NodeId);
+
+        foreach (var node in candidates)
+        {
+            // A K13 link that the tool materializes keeps its own location (and parent) but takes
+            // its documents from the linked-to node.
+            var documentNode = ResolveParentItemDocumentNode(node, nodes);
+            if (documentNode is null)
+            {
+                decisions.Add(new(node.NodeId, "", node.AliasPath, ParentItemNameOutcome.KeptInvalidLink, null, []));
+                continue;
+            }
+
+            var usedOn = new SortedSet<int>();
+            if (GetParentItemPageNodeId(node.ParentId, nodes) is int parentPageId)
+            {
+                usedOn.Add(parentPageId);
+            }
+            foreach (int location in linkLocationsByTarget[node.NodeId])
+            {
+                usedOn.Add(location);
+            }
+            foreach (int relatingPage in relatingPagesByItem[node.NodeId])
+            {
+                usedOn.Add(relatingPage);
+            }
+            var usedOnList = usedOn.ToList();
+
+            // Exactly one page uses the item: that page names it. Normally this is the tree parent.
+            ParentItemNameNode? namingPage = usedOnList.Count == 1 && nodes.TryGetValue(usedOnList[0], out var page) ? page : null;
+
+            foreach (string culture in culturesByNode[documentNode.NodeId].Distinct().OrderBy(x => x, StringComparer.Ordinal))
+            {
+                if (usedOnList.Count > 1)
+                {
+                    decisions.Add(new(node.NodeId, culture, node.AliasPath, ParentItemNameOutcome.KeptSharedItem, null, usedOnList));
+                    continue;
+                }
+
+                string parentName = namingPage is null ? "" : GetParentItemSourceName(namingPage, culture, documentNames);
+                string itemName = GetParentItemSourceName(documentNode, culture, documentNames);
+                if (parentName.Length == 0 || itemName.Length == 0)
+                {
+                    decisions.Add(new(node.NodeId, culture, node.AliasPath, ParentItemNameOutcome.KeptNoPage, null, usedOnList));
+                    continue;
+                }
+
+                string displayName = RenderParentItemName(parentName, itemName, maxLength);
+                displayNames[(node.NodeId, culture)] = displayName;
+                decisions.Add(new(node.NodeId, culture, node.AliasPath, ParentItemNameOutcome.Renamed, displayName, usedOnList));
+            }
+        }
+
+        var duplicateGroups = decisions
+            .Where(x => x.Outcome == ParentItemNameOutcome.Renamed)
+            .GroupBy(x => (x.Culture, Name: x.DisplayName!.ToUpperInvariant()))
+            .Where(x => x.Count() > 1)
+            .OrderBy(x => x.Key.Culture, StringComparer.Ordinal)
+            .ThenBy(x => x.Key.Name, StringComparer.Ordinal)
+            .Select(x => x.ToList())
+            .ToList();
+
+        return new ParentItemNamePlan(displayNames, decisions, duplicateGroups, missingClasses);
+    }
+
+    private void LogParentItemNamePlan(ParentItemNamePlan plan)
+    {
+        if (plan.MissingClasses.Count > 0)
+        {
+            logger.LogWarning("Parent-item naming: no source nodes found for configured classes {Classes}. Verify the K13 class code names in HierarchyDisplayNameClasses.",
+                string.Join(", ", plan.MissingClasses));
+        }
+
+        foreach (var decision in plan.Decisions)
+        {
+            switch (decision.Outcome)
+            {
+                case ParentItemNameOutcome.Renamed:
+                    logger.LogInformation("Parent-item name plan: NodeID={NodeId}, Culture={Culture}, SourcePath={Path}, DisplayName={DisplayName}",
+                        decision.NodeId, decision.Culture, decision.AliasPath, decision.DisplayName);
+                    break;
+                case ParentItemNameOutcome.KeptSharedItem:
+                    logger.LogInformation("Parent-item name plan: NodeID={NodeId}, Culture={Culture}, SourcePath={Path} is used on {PageCount} pages (source NodeIDs {PageNodeIds}). Keeping its own name.",
+                        decision.NodeId, decision.Culture, decision.AliasPath, decision.UsedOnPageNodeIds.Count, string.Join(", ", decision.UsedOnPageNodeIds));
+                    break;
+                case ParentItemNameOutcome.KeptNoPage:
+                    logger.LogInformation("Parent-item name plan: NodeID={NodeId}, Culture={Culture}, SourcePath={Path} is not used on any page. Keeping its own name.",
+                        decision.NodeId, decision.Culture, decision.AliasPath);
+                    break;
+                case ParentItemNameOutcome.KeptInvalidLink:
+                    logger.LogWarning("Parent-item name plan: NodeID={NodeId}, SourcePath={Path} is a linked page with a missing, cross-site, or cyclic target. Keeping its own name.",
+                        decision.NodeId, decision.AliasPath);
+                    break;
+                default:
+                    break;
+            }
+        }
+
+        foreach (var group in plan.DuplicateGroups)
+        {
+            logger.LogWarning("Parent-item naming: {Count} items share the display name '{DisplayName}' ({Culture}): source NodeIDs {NodeIds}. Names were left as generated.",
+                group.Count, group[0].DisplayName, group[0].Culture, string.Join(", ", group.Select(x => x.NodeId)));
+        }
+
+        logger.LogInformation("Parent-item name plan ready: {Renamed} renamed, {Shared} kept (used on several pages), {NoPage} kept (no page), {Duplicates} duplicate name groups.",
+            plan.DisplayNames.Count,
+            plan.Decisions.Count(x => x.Outcome == ParentItemNameOutcome.KeptSharedItem),
+            plan.Decisions.Count(x => x.Outcome == ParentItemNameOutcome.KeptNoPage),
+            plan.DuplicateGroups.Count);
+    }
+
+    private static string RenderParentItemName(string parentName, string itemName, int maxLength)
+    {
+        string parent = NormalizeParentItemName(parentName);
+        string item = NormalizeParentItemName(itemName);
+        string full = parent + ParentItemNameSeparator + item;
+        if (full.Length <= maxLength)
+        {
+            return full;
+        }
+
+        // Keep the whole item name and shorten the parent.
+        int parentBudget = maxLength - ParentItemNameSeparator.Length - item.Length;
+        if (parentBudget >= ParentItemNameMinimumParentLength + ParentItemNameEllipsis.Length)
+        {
+            return TakeParentItemNameText(parent, parentBudget - ParentItemNameEllipsis.Length) + ParentItemNameEllipsis + ParentItemNameSeparator + item;
+        }
+
+        // The item name alone is very long: keep a short parent prefix, then shorten the item.
+        string shortParent = parent.Length <= ParentItemNameMinimumParentLength
+            ? parent
+            : TakeParentItemNameText(parent, ParentItemNameMinimumParentLength - ParentItemNameEllipsis.Length) + ParentItemNameEllipsis;
+        int itemBudget = maxLength - shortParent.Length - ParentItemNameSeparator.Length;
+        return item.Length <= itemBudget
+            ? shortParent + ParentItemNameSeparator + item
+            : shortParent + ParentItemNameSeparator + TakeParentItemNameText(item, itemBudget - ParentItemNameEllipsis.Length) + ParentItemNameEllipsis;
+    }
+
+    private static string NormalizeParentItemName(string? value) =>
+        string.Join(" ", (value ?? "").Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries));
+
+    // Returns the node ID when it is a real page (exists and is not the content tree root).
+    private static int? GetParentItemPageNodeId(int? nodeId, Dictionary<int, ParentItemNameNode> nodes) =>
+        nodeId is int id && id > 0 && nodes.TryGetValue(id, out var node) && node.AliasPath != "/"
+            ? id
+            : null;
+
+    private static ParentItemNameNode? ResolveParentItemDocumentNode(ParentItemNameNode node, Dictionary<int, ParentItemNameNode> nodes)
+    {
+        var current = node;
+        var visited = new HashSet<int> { node.NodeId };
+        while (current.LinkedNodeId is int linkedId && linkedId > 0)
+        {
+            if (!visited.Add(linkedId) || !nodes.TryGetValue(linkedId, out var linked) || linked.SiteId != node.SiteId)
+            {
+                return null;
+            }
+            current = linked;
+        }
+        return current;
+    }
+
+    private static string GetParentItemSourceName(ParentItemNameNode node, string culture, Dictionary<(int NodeId, string Culture), string> documentNames)
+    {
+        string name = documentNames.TryGetValue((node.NodeId, culture), out string? documentName)
+            ? NormalizeParentItemName(documentName)
+            : "";
+        return name.Length > 0 ? name : NormalizeParentItemName(node.NodeName);
+    }
+
+    // Cuts text to a length without splitting a UTF-16 surrogate pair.
+    private static string TakeParentItemNameText(string value, int length)
     {
         length = Math.Min(value.Length, Math.Max(0, length));
         if (length > 0 && length < value.Length && char.IsHighSurrogate(value[length - 1]))
@@ -214,32 +407,7 @@ public class ContentItemMapper(
         }
         return value[..length].TrimEnd();
     }
-
-    private static string RenderParentDisplayName(string? parentName, string itemName)
-    {
-        const string separator = " - ";
-        int limit = FieldConstants.ContentItemLanguageMetadataDisplayNameColumnSize;
-        string child = NormalizeHierarchyName(itemName);
-        string parent = NormalizeHierarchyName(parentName ?? "");
-        if (parent.Length == 0)
-        {
-            return child.Length <= limit ? child : TakeHierarchyText(child, limit - 1) + "…";
-        }
-
-        string displayName = parent + separator + child;
-        if (displayName.Length <= limit)
-        {
-            return displayName;
-        }
-
-        // Preserve a typical short item name in full, shortening the parent first.
-        // For an unusually long child name, reserve at least 20 characters for the parent.
-        int childBudget = Math.Min(child.Length, limit - separator.Length - 21);
-        string shortChild = child.Length <= childBudget ? child : TakeHierarchyText(child, childBudget - 1) + "…";
-        int parentBudget = limit - separator.Length - shortChild.Length;
-        string shortParent = parent.Length <= parentBudget ? parent : TakeHierarchyText(parent, parentBudget - 1) + "…";
-        return shortParent + separator + shortChild;
-    }
+    // ---------------------------------------- end custom ----------------------------------------
 
     protected override IEnumerable<IUmtModel> MapInternal(CmsTreeMapperSource source)
     {
@@ -286,11 +454,6 @@ public class ContentItemMapper(
         bool isMappedTypeReusable = targetClassInfo?.ClassContentTypeType is ClassContentTypeType.REUSABLE || configuration.ClassNamesConvertToContentHub.Contains(sourceNodeClass.ClassName);
         if (isMappedTypeReusable)
         {
-            // Prepare and validate all candidate names before yielding this item's data.
-            lock (hierarchyNamesLock)
-            {
-                hierarchyDisplayNames ??= BuildHierarchyDisplayNames();
-            }
             logger.LogTrace("Target is reusable {Info}", new { cmsTree.NodeAliasPath, targetClassInfo?.ClassName });
         }
 
@@ -661,8 +824,8 @@ public class ContentItemMapper(
                 {
                     ContentItemLanguageMetadataGUID = documentGuid,
                     ContentItemLanguageMetadataContentItemGuid = contentItemGuid,
-                    ContentItemLanguageMetadataDisplayName = isMappedTypeReusable
-                        ? GetHierarchyDisplayName(cmsTree, cmsDocument)
+                    ContentItemLanguageMetadataDisplayName = isMappedTypeReusable // For the admin UI only
+                        ? GetReusableItemDisplayName(cmsTree, cmsDocument) // Custom: "Parent Page - Item" naming
                         : cmsDocument.DocumentName.Truncate(FieldConstants.ContentItemLanguageMetadataDisplayNameColumnSize),
                     ContentItemLanguageMetadataLatestVersionStatus = draftMigrated ? VersionStatus.Draft : versionStatus, // That's the latest status of th item for admin optimization
                     ContentItemLanguageMetadataCreatedWhen = cmsDocument.DocumentCreatedWhen, // DocumentCreatedWhen
