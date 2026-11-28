@@ -24,14 +24,7 @@ public record BulkCopyRequest(
     List<string>? Columns = null,
     ValueInterceptor? ValueInterceptor = null,
     ValueInterceptingReaderSkippedRow? SkippedRowCallback = null,
-    string? OrderBy = null)
-{
-    /// <summary>Opt-in atomic copy; default behavior of existing callers is unchanged.</summary>
-    public bool UseTransaction { get; init; }
-    public bool RequireEmptyTarget { get; init; }
-    /// <summary>Runs after reading the source and before committing the target transaction.</summary>
-    public Action? ValidateCopy { get; init; }
-}
+    string? OrderBy = null);
 
 public record BulkCopyRequestExtended(
     string TableName,
@@ -42,4 +35,3 @@ public record BulkCopyRequestExtended(
     ValueInterceptor? ValueInterceptor = null,
     ValueInterceptingReaderSkippedRow? SkippedRowCallback = null,
     string? OrderBy = null) : BulkCopyRequest(TableName, ColumnFilter, DataFilter, BatchSize, ColumnsMapping.Keys.ToList(), ValueInterceptor, SkippedRowCallback, OrderBy);
-

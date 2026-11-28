@@ -40,18 +40,13 @@ public class AssetMigration(
 {
     public int Rank => 100_000;
 
-    // Module data runs before media libraries; URL fallback items need their types first.
-    private readonly Lazy<Task> moduleAssetPrerequisites = new(() => assetFacade.PreparePrerequisites());
-    private readonly BoundedCache<(Guid Guid, int? SiteId), IMediaFile> moduleMediaCache = new(4096);
-    private readonly BoundedCache<(Guid Guid, int? SiteId), Guid> moduleAttachmentReferenceCache = new(4096);
-
     public bool ShallMigrate(FieldMigrationContext context) =>
         (
             context.SourceDataType is KsFieldDataType.DocAttachments or KsFieldDataType.File ||
             Kx13FormControls.UserControlForText.MediaSelectionControl.Equals(context.SourceFormControl, StringComparison.InvariantCultureIgnoreCase)
         ) &&
         context.SourceObjectContext
-            is DocumentSourceObjectContext or CustomTableSourceObjectContext or CustomModuleSourceObjectContext
+            is DocumentSourceObjectContext or CustomTableSourceObjectContext
             // this migration also handles empty object context - for example when migrating data class, empty context is supplied
             or EmptySourceObjectContext;
 
@@ -83,14 +78,6 @@ public class AssetMigration(
             documentId = null;
             valueKey = $"CustomTable|{customTableContext.UniqueKey}";
         }
-        else if (sourceObjectContext is CustomModuleSourceObjectContext moduleContext)
-        {
-            await moduleAssetPrerequisites.Value;
-            cmsSite = null;
-            oldFormInfo = null;
-            documentId = null;
-            valueKey = $"CustomModule|{moduleContext.UniqueKey}";
-        }
         else
         {
             throw new ArgumentNullException(nameof(sourceObjectContext));
@@ -103,20 +90,6 @@ public class AssetMigration(
         if (sourceValue is string link &&
             mediaLinkServiceFactory.Create().MatchMediaLink(link, cmsSite?.SiteID) is (true, var mediaLinkKind, var mediaKind, var path, var mediaGuid, _, _) result)
         {
-            if (sourceObjectContext is CustomModuleSourceObjectContext
-                && mediaLinkKind == MediaLinkKind.Path)
-            {
-                // A global module record has no document/site context to disambiguate paths.
-                throw new InvalidOperationException(
-                    $"Path-based media/attachment link '{link}' cannot be safely resolved for a module record. Use a GUID-based link.");
-            }
-            if (sourceObjectContext is CustomModuleSourceObjectContext
-                && mediaLinkKind == MediaLinkKind.DirectMediaPath && result.LinkSiteId is null)
-            {
-                throw new InvalidOperationException(
-                    $"Direct media link '{link}' needs a known source site. Use a GUID link or an absolute URL on a configured source site.");
-            }
-
             if (mediaLinkKind == MediaLinkKind.Path)
             {
                 // path needs to be converted to GUID
@@ -192,48 +165,38 @@ public class AssetMigration(
             {
                 if (mediaKind == MediaKind.Attachment)
                 {
-                    if (sourceObjectContext is CustomModuleSourceObjectContext)
+                    switch (await attachmentMigrator.MigrateAttachment(mg, $"__{fieldName}", cmsSite!.SiteID))
                     {
-                        Guid contentItemGuid = await ResolveModuleAttachment(mg, result.LinkSiteId, fieldName!);
-                        mfis = [new ContentItemReference { Identifier = contentItemGuid }];
-                        hasMigratedAsset = true;
-                    }
-                    else
-                    {
-                        switch (await attachmentMigrator.MigrateAttachment(mg, $"__{fieldName}", cmsSite!.SiteID))
+                        case MigrateAttachmentResultMediaFile(true, var x, _):
                         {
-                            case MigrateAttachmentResultMediaFile(true, var x, _):
-                            {
 #pragma warning disable CS0618 // Type or member is obsolete
-                                mfis = [new AssetRelatedItem { Identifier = x!.FileGUID, Dimensions = new AssetDimensions { Height = x.FileImageHeight, Width = x.FileImageWidth }, Name = x.FileName, Size = x.FileSize }];
+                            mfis = [new AssetRelatedItem { Identifier = x!.FileGUID, Dimensions = new AssetDimensions { Height = x.FileImageHeight, Width = x.FileImageWidth }, Name = x.FileName, Size = x.FileSize }];
 #pragma warning restore CS0618 // Type or member is obsolete
-                                hasMigratedAsset = true;
-                                logger.LogTrace("MediaFile migrated from attachment '{Field}': '{Value}'", fieldName, mg);
-                                break;
-                            }
-                            case MigrateAttachmentResultContentItem { Success: true, ContentItemGuid: { } contentItemGuid }:
-                            {
-                                mfis =
-                                [
-                                    new ContentItemReference { Identifier = contentItemGuid }
-                                ];
-                                hasMigratedAsset = true;
-                                logger.LogTrace("Content item migrated from attachment '{Field}': '{Value}' to {ContentItemGUID}", fieldName, mg, contentItemGuid);
-                                break;
-                            }
-                            default:
-                            {
-                                break;
-                            }
+                            hasMigratedAsset = true;
+                            logger.LogTrace("MediaFile migrated from attachment '{Field}': '{Value}'", fieldName, mg);
+                            break;
+                        }
+                        case MigrateAttachmentResultContentItem { Success: true, ContentItemGuid: { } contentItemGuid }:
+                        {
+                            mfis =
+                            [
+                                new ContentItemReference { Identifier = contentItemGuid }
+                            ];
+                            hasMigratedAsset = true;
+                            logger.LogTrace("Content item migrated from attachment '{Field}': '{Value}' to {ContentItemGUID}", fieldName, mg, contentItemGuid);
+                            break;
+                        }
+                        default:
+                        {
+                            break;
                         }
                     }
                 }
 
                 if (mediaKind == MediaKind.MediaFile)
                 {
-                    var sourceMediaFile = sourceObjectContext is CustomModuleSourceObjectContext
-                        ? ResolveModuleMedia(mg, result.LinkSiteId)
-                        : (cmsSite is not null
+                    var sourceMediaFile =
+                        (cmsSite is not null
                             ? modelFacade.SelectWhere<IMediaFile>("FileGUID = @mediaFileGuid AND FileSiteID = @fileSiteID", new SqlParameter("mediaFileGuid", mg), new SqlParameter("fileSiteID", cmsSite.SiteID))
                             : modelFacade.SelectWhere<IMediaFile>("FileGUID = @mediaFileGuid", new SqlParameter("mediaFileGuid", mg))
                         ).FirstOrDefault();
@@ -288,7 +251,6 @@ public class AssetMigration(
                 else
                 {
                     logger.LogError($"Failed to import '{{Url}}' to content hub as {AssetFacade.LegacyMediaLinkContentType.ClassName}: {{Exception}}", sourceUrl, importResult.Exception);
-                    return new FieldMigrationResult(false, null);
                 }
 
                 // Prepare to return reference to the created content item
@@ -445,75 +407,6 @@ public class AssetMigration(
         }
     }
 
-    private IMediaFile? ResolveModuleMedia(Guid guid, int? siteId)
-    {
-        var key = (guid, siteId);
-        lock (moduleMediaCache)
-        {
-            if (moduleMediaCache.TryGetValue(key, out var cached))
-            {
-                return cached;
-            }
-        }
-
-        var matches = (siteId is { } site
-            ? modelFacade.SelectWhere<IMediaFile>(
-                "FileGUID = @guid AND FileSiteID = @site", new SqlParameter("guid", guid), new SqlParameter("site", site))
-            : modelFacade.SelectWhere<IMediaFile>("FileGUID = @guid", new SqlParameter("guid", guid)))
-            .Take(2).ToArray();
-        if (matches.Length > 1)
-        {
-            throw new InvalidOperationException(
-                $"Media GUID {guid:D} is ambiguous across source records/sites. Provide a site-qualified URL or correct duplicate source GUIDs.");
-        }
-        if (matches.Length == 0)
-        {
-            throw new InvalidOperationException($"Source media GUID {guid:D} was not found.");
-        }
-        lock (moduleMediaCache)
-        {
-            moduleMediaCache.Set(key, matches[0]);
-        }
-        return matches[0];
-    }
-
-    private async Task<Guid> ResolveModuleAttachment(Guid guid, int? siteId, string fieldName)
-    {
-        var key = (guid, siteId);
-        lock (moduleAttachmentReferenceCache)
-        {
-            if (moduleAttachmentReferenceCache.TryGetValue(key, out var cached))
-            {
-                return cached;
-            }
-        }
-        // Inspect only IDs here; do not cache attachment binaries.
-        string query = "SELECT AttachmentSiteID FROM CMS_Attachment WHERE AttachmentGUID = @guid";
-        var parameters = new List<SqlParameter> { new("guid", guid) };
-        if (siteId is { } site)
-        {
-            query += " AND AttachmentSiteID = @site";
-            parameters.Add(new SqlParameter("site", site));
-        }
-        var sites = modelFacade.Select(query, (reader, _) => reader.GetInt32(0), parameters.ToArray())
-            .Take(2).ToArray();
-        if (sites.Length != 1)
-        {
-            throw new InvalidOperationException(
-                $"Attachment GUID {guid:D} has {(sites.Length == 0 ? "no" : "multiple")} source matches. A unique source attachment is required.");
-        }
-        var result = await attachmentMigrator.MigrateAttachment(guid, $"__{fieldName}", sites[0]);
-        if (result is not MigrateAttachmentResultContentItem { Success: true, ContentItemGuid: { } contentItemGuid })
-        {
-            throw new InvalidOperationException($"Attachment GUID {guid:D} failed to import as a content item.");
-        }
-        lock (moduleAttachmentReferenceCache)
-        {
-            moduleAttachmentReferenceCache.Set(key, contentItemGuid);
-        }
-        return contentItemGuid;
-    }
-
     private async Task<IUmtModel> CreateLegacyMediaLinkUmtModel(string sourceUrl, Guid itemGuid)
     {
         var contentItemCodeNameProvider = Service.Resolve<IContentItemCodeNameProvider>();
@@ -583,41 +476,4 @@ public class AssetMigration(
             }
         }
     }
-
-    // A bounded FIFO cache, used only by this existing asset migration.
-    private sealed class BoundedCache<TKey, TValue> where TKey : notnull
-    {
-        private readonly int capacity;
-        private readonly Dictionary<TKey, TValue> values = [];
-        private readonly Queue<TKey> order = [];
-
-        public BoundedCache(int capacity)
-        {
-            ArgumentOutOfRangeException.ThrowIfNegativeOrZero(capacity);
-            this.capacity = capacity;
-        }
-
-        public int Count => values.Count;
-
-        public bool TryGetValue(TKey key, out TValue value) => values.TryGetValue(key, out value!);
-
-        public void Set(TKey key, TValue value)
-        {
-            if (values.ContainsKey(key))
-            {
-                values[key] = value;
-                return;
-            }
-
-            if (values.Count == capacity)
-            {
-                values.Remove(order.Dequeue());
-            }
-
-            values.Add(key, value);
-            order.Enqueue(key);
-        }
-    }
-
 }
-

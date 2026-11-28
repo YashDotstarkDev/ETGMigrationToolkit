@@ -81,29 +81,7 @@ public class BulkDataCopyService(ToolConfiguration configuration, ILogger<BulkDa
 
         using var sourceConnection = new SqlConnection(configuration.KxConnectionString);
         using var sourceCommand = sourceConnection.CreateCommand();
-        if (request.RequireEmptyTarget && !request.UseTransaction)
-        {
-            throw new InvalidOperationException("An empty-target check requires a target transaction.");
-        }
-        using var targetConnection = new SqlConnection(configuration.XbKConnectionString);
-        if (request.UseTransaction)
-        {
-            targetConnection.Open();
-        }
-        using var transaction = request.UseTransaction ? targetConnection.BeginTransaction() : null;
-        if (request.RequireEmptyTarget)
-        {
-            using var check = targetConnection.CreateCommand();
-            check.Transaction = transaction;
-            check.CommandText = $"SELECT TOP (1) 1 FROM {tableName} WITH (TABLOCKX, HOLDLOCK)";
-            if (check.ExecuteScalar() is not null)
-            {
-                throw new InvalidOperationException($"Target table {tableName} is no longer empty; copy aborted.");
-            }
-        }
-        using var sqlBulkCopy = request.UseTransaction
-            ? new SqlBulkCopy(targetConnection, SqlBulkCopyOptions.KeepIdentity, transaction)
-            : new SqlBulkCopy(configuration.XbKConnectionString, SqlBulkCopyOptions.KeepIdentity);
+        using var sqlBulkCopy = new SqlBulkCopy(configuration.XbKConnectionString, SqlBulkCopyOptions.KeepIdentity);
 
         sqlBulkCopy.BulkCopyTimeout = 1200;
         sqlBulkCopy.BatchSize = batchSize;
@@ -166,8 +144,6 @@ public class BulkDataCopyService(ToolConfiguration configuration, ILogger<BulkDa
         }
 
         sqlBulkCopy.WriteToServer(readerPipeline);
-        request.ValidateCopy?.Invoke();
-        transaction?.Commit();
 
         logger.LogInformation("Copy of {TableName} finished! Total={Total}, TotalCopied={TotalCopied}", tableName, filteredReader.TotalItems, filteredReader.TotalNonFiltered);
     }
@@ -250,4 +226,3 @@ public class BulkDataCopyService(ToolConfiguration configuration, ILogger<BulkDa
         }
     }
 }
-

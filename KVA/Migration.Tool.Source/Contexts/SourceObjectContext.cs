@@ -8,7 +8,3 @@ public record DocumentSourceObjectContext(ICmsTree CmsTree, ICmsClass NodeClass,
 
 /// <param name="UniqueKey">String key unique per combination [custom table, table row]. Not applied when the context-dependent operation doesn't work with individual rows</param>
 public record CustomTableSourceObjectContext(string UniqueKey) : ISourceObjectContext;
-
-/// <param name="UniqueKey">Stable source class GUID and primary key of a module record.</param>
-public record CustomModuleSourceObjectContext(string UniqueKey) : ISourceObjectContext;
-

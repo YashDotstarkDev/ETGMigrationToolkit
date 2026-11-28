@@ -32,44 +32,6 @@ public class ValueInterceptingReader : DataReaderProxyBase
     public override object? GetValue(int i) => overwrittenValues.ContainsKey(i) ? overwrittenValues[i] : base.GetValue(i);
 #pragma warning restore CS8764 // Nullability of return type doesn't match overridden member (possibly because of nullability attributes).
 
-    // SqlBulkCopy and other IDataReader consumers may use typed accessors.
-    public override string GetString(int i) => (string)GetValue(i)!;
-    public override long GetChars(int i, long fieldOffset, char[]? buffer, int bufferOffset, int length)
-    {
-        string value = GetString(i);
-        ArgumentOutOfRangeException.ThrowIfNegative(fieldOffset);
-        if (buffer is null)
-        {
-            return value.Length;
-        }
-        ArgumentOutOfRangeException.ThrowIfNegative(bufferOffset);
-        ArgumentOutOfRangeException.ThrowIfNegative(length);
-        if (bufferOffset > buffer.Length || length > buffer.Length - bufferOffset)
-        {
-            throw new ArgumentException("Invalid character buffer range.");
-        }
-        int count = (int)Math.Min(length, Math.Max(0L, value.Length - fieldOffset));
-        if (count > 0)
-        {
-            value.CopyTo((int)fieldOffset, buffer, bufferOffset, count);
-        }
-        return count;
-    }
-    public override bool IsDBNull(int i) => GetValue(i) is null or DBNull;
-    public override object this[int i] => GetValue(i)!;
-    public override object this[string name] => GetValue(GetOrdinal(name))!;
-
-    public override int GetValues(object[] values)
-    {
-        int count = Math.Min(values.Length, FieldCount);
-        for (int i = 0; i < count; i++)
-        {
-            values[i] = GetValue(i)!;
-        }
-
-        return count;
-    }
-
     public override bool Read()
     {
         while (base.Read())
@@ -105,4 +67,3 @@ public class ValueInterceptingReader : DataReaderProxyBase
         return false;
     }
 }
-
