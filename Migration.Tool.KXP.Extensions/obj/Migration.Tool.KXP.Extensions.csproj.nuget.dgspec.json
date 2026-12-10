@@ -1,23 +1,23 @@
 {
   "format": 1,
   "restore": {
-    "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.KXP.Extensions\\Migration.Tool.KXP.Extensions.csproj": {}
+    "D:\\ETGMigrationToolkit\\Migration.Tool.KXP.Extensions\\Migration.Tool.KXP.Extensions.csproj": {}
   },
   "projects": {
-    "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.KXP.Extensions\\Migration.Tool.KXP.Extensions.csproj": {
+    "D:\\ETGMigrationToolkit\\Migration.Tool.KXP.Extensions\\Migration.Tool.KXP.Extensions.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.KXP.Extensions\\Migration.Tool.KXP.Extensions.csproj",
+        "projectUniqueName": "D:\\ETGMigrationToolkit\\Migration.Tool.KXP.Extensions\\Migration.Tool.KXP.Extensions.csproj",
         "projectName": "Migration.Tool.KXP.Extensions",
-        "projectPath": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.KXP.Extensions\\Migration.Tool.KXP.Extensions.csproj",
-        "packagesPath": "C:\\Users\\saksh\\.nuget\\packages\\",
-        "outputPath": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.KXP.Extensions\\obj\\",
+        "projectPath": "D:\\ETGMigrationToolkit\\Migration.Tool.KXP.Extensions\\Migration.Tool.KXP.Extensions.csproj",
+        "packagesPath": "C:\\Users\\dstne\\.nuget\\packages\\",
+        "outputPath": "D:\\ETGMigrationToolkit\\Migration.Tool.KXP.Extensions\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\saksh\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\dstne\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],

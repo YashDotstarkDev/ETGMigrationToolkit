@@ -1,23 +1,23 @@
 {
   "format": 1,
   "restore": {
-    "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.Tests\\Migration.Tool.Tests.csproj": {}
+    "D:\\ETGMigrationToolkit\\Migration.Tool.Tests\\Migration.Tool.Tests.csproj": {}
   },
   "projects": {
-    "E:\\2026\\Projects\\KenticoMigrationToolkit\\KVA\\Migration.Tool.Source\\Migration.Tool.Source.csproj": {
+    "D:\\ETGMigrationToolkit\\KVA\\Migration.Tool.Source\\Migration.Tool.Source.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "E:\\2026\\Projects\\KenticoMigrationToolkit\\KVA\\Migration.Tool.Source\\Migration.Tool.Source.csproj",
+        "projectUniqueName": "D:\\ETGMigrationToolkit\\KVA\\Migration.Tool.Source\\Migration.Tool.Source.csproj",
         "projectName": "Migration.Tool.Source",
-        "projectPath": "E:\\2026\\Projects\\KenticoMigrationToolkit\\KVA\\Migration.Tool.Source\\Migration.Tool.Source.csproj",
-        "packagesPath": "C:\\Users\\saksh\\.nuget\\packages\\",
-        "outputPath": "E:\\2026\\Projects\\KenticoMigrationToolkit\\KVA\\Migration.Tool.Source\\obj\\",
+        "projectPath": "D:\\ETGMigrationToolkit\\KVA\\Migration.Tool.Source\\Migration.Tool.Source.csproj",
+        "packagesPath": "C:\\Users\\dstne\\.nuget\\packages\\",
+        "outputPath": "D:\\ETGMigrationToolkit\\KVA\\Migration.Tool.Source\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\saksh\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\dstne\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
@@ -34,11 +34,11 @@
             "framework": "net8.0",
             "targetAlias": "net8.0",
             "projectReferences": {
-              "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.Common\\Migration.Tool.Common.csproj": {
-                "projectPath": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.Common\\Migration.Tool.Common.csproj"
+              "D:\\ETGMigrationToolkit\\Migration.Tool.Common\\Migration.Tool.Common.csproj": {
+                "projectPath": "D:\\ETGMigrationToolkit\\Migration.Tool.Common\\Migration.Tool.Common.csproj"
               },
-              "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.KXP.Api\\Migration.Tool.KXP.Api.csproj": {
-                "projectPath": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.KXP.Api\\Migration.Tool.KXP.Api.csproj"
+              "D:\\ETGMigrationToolkit\\Migration.Tool.KXP.Api\\Migration.Tool.KXP.Api.csproj": {
+                "projectPath": "D:\\ETGMigrationToolkit\\Migration.Tool.KXP.Api\\Migration.Tool.KXP.Api.csproj"
               }
             }
           }
@@ -84,20 +84,20 @@
         }
       }
     },
-    "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.CLI\\Migration.Tool.CLI.csproj": {
+    "D:\\ETGMigrationToolkit\\Migration.Tool.CLI\\Migration.Tool.CLI.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.CLI\\Migration.Tool.CLI.csproj",
+        "projectUniqueName": "D:\\ETGMigrationToolkit\\Migration.Tool.CLI\\Migration.Tool.CLI.csproj",
         "projectName": "Migration.Tool.CLI",
-        "projectPath": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.CLI\\Migration.Tool.CLI.csproj",
-        "packagesPath": "C:\\Users\\saksh\\.nuget\\packages\\",
-        "outputPath": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.CLI\\obj\\",
+        "projectPath": "D:\\ETGMigrationToolkit\\Migration.Tool.CLI\\Migration.Tool.CLI.csproj",
+        "packagesPath": "C:\\Users\\dstne\\.nuget\\packages\\",
+        "outputPath": "D:\\ETGMigrationToolkit\\Migration.Tool.CLI\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\saksh\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\dstne\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
@@ -114,35 +114,35 @@
             "framework": "net8.0",
             "targetAlias": "net8.0",
             "projectReferences": {
-              "E:\\2026\\Projects\\KenticoMigrationToolkit\\KVA\\Migration.Tool.Source\\Migration.Tool.Source.csproj": {
-                "projectPath": "E:\\2026\\Projects\\KenticoMigrationToolkit\\KVA\\Migration.Tool.Source\\Migration.Tool.Source.csproj"
+              "D:\\ETGMigrationToolkit\\KVA\\Migration.Tool.Source\\Migration.Tool.Source.csproj": {
+                "projectPath": "D:\\ETGMigrationToolkit\\KVA\\Migration.Tool.Source\\Migration.Tool.Source.csproj"
               },
-              "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.Common\\Migration.Tool.Common.csproj": {
-                "projectPath": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.Common\\Migration.Tool.Common.csproj"
+              "D:\\ETGMigrationToolkit\\Migration.Tool.Common\\Migration.Tool.Common.csproj": {
+                "projectPath": "D:\\ETGMigrationToolkit\\Migration.Tool.Common\\Migration.Tool.Common.csproj"
               },
-              "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.Core.K11\\Migration.Tool.Core.K11.csproj": {
-                "projectPath": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.Core.K11\\Migration.Tool.Core.K11.csproj"
+              "D:\\ETGMigrationToolkit\\Migration.Tool.Core.K11\\Migration.Tool.Core.K11.csproj": {
+                "projectPath": "D:\\ETGMigrationToolkit\\Migration.Tool.Core.K11\\Migration.Tool.Core.K11.csproj"
               },
-              "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.Core.KX12\\Migration.Tool.Core.KX12.csproj": {
-                "projectPath": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.Core.KX12\\Migration.Tool.Core.KX12.csproj"
+              "D:\\ETGMigrationToolkit\\Migration.Tool.Core.KX12\\Migration.Tool.Core.KX12.csproj": {
+                "projectPath": "D:\\ETGMigrationToolkit\\Migration.Tool.Core.KX12\\Migration.Tool.Core.KX12.csproj"
               },
-              "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.Core.KX13\\Migration.Tool.Core.KX13.csproj": {
-                "projectPath": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.Core.KX13\\Migration.Tool.Core.KX13.csproj"
+              "D:\\ETGMigrationToolkit\\Migration.Tool.Core.KX13\\Migration.Tool.Core.KX13.csproj": {
+                "projectPath": "D:\\ETGMigrationToolkit\\Migration.Tool.Core.KX13\\Migration.Tool.Core.KX13.csproj"
               },
-              "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.Extensions\\Migration.Tool.Extensions.csproj": {
-                "projectPath": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.Extensions\\Migration.Tool.Extensions.csproj"
+              "D:\\ETGMigrationToolkit\\Migration.Tool.Extensions\\Migration.Tool.Extensions.csproj": {
+                "projectPath": "D:\\ETGMigrationToolkit\\Migration.Tool.Extensions\\Migration.Tool.Extensions.csproj"
               },
-              "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.K11\\Migration.Tool.K11.csproj": {
-                "projectPath": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.K11\\Migration.Tool.K11.csproj"
+              "D:\\ETGMigrationToolkit\\Migration.Tool.K11\\Migration.Tool.K11.csproj": {
+                "projectPath": "D:\\ETGMigrationToolkit\\Migration.Tool.K11\\Migration.Tool.K11.csproj"
               },
-              "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.KX12\\Migration.Tool.KX12.csproj": {
-                "projectPath": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.KX12\\Migration.Tool.KX12.csproj"
+              "D:\\ETGMigrationToolkit\\Migration.Tool.KX12\\Migration.Tool.KX12.csproj": {
+                "projectPath": "D:\\ETGMigrationToolkit\\Migration.Tool.KX12\\Migration.Tool.KX12.csproj"
               },
-              "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.KX13\\Migration.Tool.KX13.csproj": {
-                "projectPath": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.KX13\\Migration.Tool.KX13.csproj"
+              "D:\\ETGMigrationToolkit\\Migration.Tool.KX13\\Migration.Tool.KX13.csproj": {
+                "projectPath": "D:\\ETGMigrationToolkit\\Migration.Tool.KX13\\Migration.Tool.KX13.csproj"
               },
-              "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.KXP.Api\\Migration.Tool.KXP.Api.csproj": {
-                "projectPath": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.KXP.Api\\Migration.Tool.KXP.Api.csproj"
+              "D:\\ETGMigrationToolkit\\Migration.Tool.KXP.Api\\Migration.Tool.KXP.Api.csproj": {
+                "projectPath": "D:\\ETGMigrationToolkit\\Migration.Tool.KXP.Api\\Migration.Tool.KXP.Api.csproj"
               }
             }
           }
@@ -204,20 +204,20 @@
         }
       }
     },
-    "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.Common\\Migration.Tool.Common.csproj": {
+    "D:\\ETGMigrationToolkit\\Migration.Tool.Common\\Migration.Tool.Common.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.Common\\Migration.Tool.Common.csproj",
+        "projectUniqueName": "D:\\ETGMigrationToolkit\\Migration.Tool.Common\\Migration.Tool.Common.csproj",
         "projectName": "Migration.Tool.Common",
-        "projectPath": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.Common\\Migration.Tool.Common.csproj",
-        "packagesPath": "C:\\Users\\saksh\\.nuget\\packages\\",
-        "outputPath": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.Common\\obj\\",
+        "projectPath": "D:\\ETGMigrationToolkit\\Migration.Tool.Common\\Migration.Tool.Common.csproj",
+        "packagesPath": "C:\\Users\\dstne\\.nuget\\packages\\",
+        "outputPath": "D:\\ETGMigrationToolkit\\Migration.Tool.Common\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\saksh\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\dstne\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
@@ -297,20 +297,20 @@
         }
       }
     },
-    "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.Core.K11\\Migration.Tool.Core.K11.csproj": {
+    "D:\\ETGMigrationToolkit\\Migration.Tool.Core.K11\\Migration.Tool.Core.K11.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.Core.K11\\Migration.Tool.Core.K11.csproj",
+        "projectUniqueName": "D:\\ETGMigrationToolkit\\Migration.Tool.Core.K11\\Migration.Tool.Core.K11.csproj",
         "projectName": "Migration.Tool.Core.K11",
-        "projectPath": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.Core.K11\\Migration.Tool.Core.K11.csproj",
-        "packagesPath": "C:\\Users\\saksh\\.nuget\\packages\\",
-        "outputPath": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.Core.K11\\obj\\",
+        "projectPath": "D:\\ETGMigrationToolkit\\Migration.Tool.Core.K11\\Migration.Tool.Core.K11.csproj",
+        "packagesPath": "C:\\Users\\dstne\\.nuget\\packages\\",
+        "outputPath": "D:\\ETGMigrationToolkit\\Migration.Tool.Core.K11\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\saksh\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\dstne\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
@@ -327,14 +327,14 @@
             "framework": "net8.0",
             "targetAlias": "net8.0",
             "projectReferences": {
-              "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.Common\\Migration.Tool.Common.csproj": {
-                "projectPath": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.Common\\Migration.Tool.Common.csproj"
+              "D:\\ETGMigrationToolkit\\Migration.Tool.Common\\Migration.Tool.Common.csproj": {
+                "projectPath": "D:\\ETGMigrationToolkit\\Migration.Tool.Common\\Migration.Tool.Common.csproj"
               },
-              "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.K11\\Migration.Tool.K11.csproj": {
-                "projectPath": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.K11\\Migration.Tool.K11.csproj"
+              "D:\\ETGMigrationToolkit\\Migration.Tool.K11\\Migration.Tool.K11.csproj": {
+                "projectPath": "D:\\ETGMigrationToolkit\\Migration.Tool.K11\\Migration.Tool.K11.csproj"
               },
-              "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.KXP.Api\\Migration.Tool.KXP.Api.csproj": {
-                "projectPath": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.KXP.Api\\Migration.Tool.KXP.Api.csproj"
+              "D:\\ETGMigrationToolkit\\Migration.Tool.KXP.Api\\Migration.Tool.KXP.Api.csproj": {
+                "projectPath": "D:\\ETGMigrationToolkit\\Migration.Tool.KXP.Api\\Migration.Tool.KXP.Api.csproj"
               }
             }
           }
@@ -384,20 +384,20 @@
         }
       }
     },
-    "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.Core.KX12\\Migration.Tool.Core.KX12.csproj": {
+    "D:\\ETGMigrationToolkit\\Migration.Tool.Core.KX12\\Migration.Tool.Core.KX12.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.Core.KX12\\Migration.Tool.Core.KX12.csproj",
+        "projectUniqueName": "D:\\ETGMigrationToolkit\\Migration.Tool.Core.KX12\\Migration.Tool.Core.KX12.csproj",
         "projectName": "Migration.Tool.Core.KX12",
-        "projectPath": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.Core.KX12\\Migration.Tool.Core.KX12.csproj",
-        "packagesPath": "C:\\Users\\saksh\\.nuget\\packages\\",
-        "outputPath": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.Core.KX12\\obj\\",
+        "projectPath": "D:\\ETGMigrationToolkit\\Migration.Tool.Core.KX12\\Migration.Tool.Core.KX12.csproj",
+        "packagesPath": "C:\\Users\\dstne\\.nuget\\packages\\",
+        "outputPath": "D:\\ETGMigrationToolkit\\Migration.Tool.Core.KX12\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\saksh\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\dstne\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
@@ -414,14 +414,14 @@
             "framework": "net8.0",
             "targetAlias": "net8.0",
             "projectReferences": {
-              "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.Common\\Migration.Tool.Common.csproj": {
-                "projectPath": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.Common\\Migration.Tool.Common.csproj"
+              "D:\\ETGMigrationToolkit\\Migration.Tool.Common\\Migration.Tool.Common.csproj": {
+                "projectPath": "D:\\ETGMigrationToolkit\\Migration.Tool.Common\\Migration.Tool.Common.csproj"
               },
-              "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.KX12\\Migration.Tool.KX12.csproj": {
-                "projectPath": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.KX12\\Migration.Tool.KX12.csproj"
+              "D:\\ETGMigrationToolkit\\Migration.Tool.KX12\\Migration.Tool.KX12.csproj": {
+                "projectPath": "D:\\ETGMigrationToolkit\\Migration.Tool.KX12\\Migration.Tool.KX12.csproj"
               },
-              "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.KXP.Api\\Migration.Tool.KXP.Api.csproj": {
-                "projectPath": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.KXP.Api\\Migration.Tool.KXP.Api.csproj"
+              "D:\\ETGMigrationToolkit\\Migration.Tool.KXP.Api\\Migration.Tool.KXP.Api.csproj": {
+                "projectPath": "D:\\ETGMigrationToolkit\\Migration.Tool.KXP.Api\\Migration.Tool.KXP.Api.csproj"
               }
             }
           }
@@ -471,20 +471,20 @@
         }
       }
     },
-    "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.Core.KX13\\Migration.Tool.Core.KX13.csproj": {
+    "D:\\ETGMigrationToolkit\\Migration.Tool.Core.KX13\\Migration.Tool.Core.KX13.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.Core.KX13\\Migration.Tool.Core.KX13.csproj",
+        "projectUniqueName": "D:\\ETGMigrationToolkit\\Migration.Tool.Core.KX13\\Migration.Tool.Core.KX13.csproj",
         "projectName": "Migration.Tool.Core.KX13",
-        "projectPath": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.Core.KX13\\Migration.Tool.Core.KX13.csproj",
-        "packagesPath": "C:\\Users\\saksh\\.nuget\\packages\\",
-        "outputPath": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.Core.KX13\\obj\\",
+        "projectPath": "D:\\ETGMigrationToolkit\\Migration.Tool.Core.KX13\\Migration.Tool.Core.KX13.csproj",
+        "packagesPath": "C:\\Users\\dstne\\.nuget\\packages\\",
+        "outputPath": "D:\\ETGMigrationToolkit\\Migration.Tool.Core.KX13\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\saksh\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\dstne\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
@@ -501,14 +501,14 @@
             "framework": "net8.0",
             "targetAlias": "net8.0",
             "projectReferences": {
-              "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.Common\\Migration.Tool.Common.csproj": {
-                "projectPath": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.Common\\Migration.Tool.Common.csproj"
+              "D:\\ETGMigrationToolkit\\Migration.Tool.Common\\Migration.Tool.Common.csproj": {
+                "projectPath": "D:\\ETGMigrationToolkit\\Migration.Tool.Common\\Migration.Tool.Common.csproj"
               },
-              "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.KX13\\Migration.Tool.KX13.csproj": {
-                "projectPath": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.KX13\\Migration.Tool.KX13.csproj"
+              "D:\\ETGMigrationToolkit\\Migration.Tool.KX13\\Migration.Tool.KX13.csproj": {
+                "projectPath": "D:\\ETGMigrationToolkit\\Migration.Tool.KX13\\Migration.Tool.KX13.csproj"
               },
-              "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.KXP.Api\\Migration.Tool.KXP.Api.csproj": {
-                "projectPath": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.KXP.Api\\Migration.Tool.KXP.Api.csproj"
+              "D:\\ETGMigrationToolkit\\Migration.Tool.KXP.Api\\Migration.Tool.KXP.Api.csproj": {
+                "projectPath": "D:\\ETGMigrationToolkit\\Migration.Tool.KXP.Api\\Migration.Tool.KXP.Api.csproj"
               }
             }
           }
@@ -558,20 +558,20 @@
         }
       }
     },
-    "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.Extensions\\Migration.Tool.Extensions.csproj": {
+    "D:\\ETGMigrationToolkit\\Migration.Tool.Extensions\\Migration.Tool.Extensions.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.Extensions\\Migration.Tool.Extensions.csproj",
+        "projectUniqueName": "D:\\ETGMigrationToolkit\\Migration.Tool.Extensions\\Migration.Tool.Extensions.csproj",
         "projectName": "Migration.Tool.Extensions",
-        "projectPath": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.Extensions\\Migration.Tool.Extensions.csproj",
-        "packagesPath": "C:\\Users\\saksh\\.nuget\\packages\\",
-        "outputPath": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.Extensions\\obj\\",
+        "projectPath": "D:\\ETGMigrationToolkit\\Migration.Tool.Extensions\\Migration.Tool.Extensions.csproj",
+        "packagesPath": "C:\\Users\\dstne\\.nuget\\packages\\",
+        "outputPath": "D:\\ETGMigrationToolkit\\Migration.Tool.Extensions\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\saksh\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\dstne\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
@@ -588,11 +588,11 @@
             "framework": "net8.0",
             "targetAlias": "net8.0",
             "projectReferences": {
-              "E:\\2026\\Projects\\KenticoMigrationToolkit\\KVA\\Migration.Tool.Source\\Migration.Tool.Source.csproj": {
-                "projectPath": "E:\\2026\\Projects\\KenticoMigrationToolkit\\KVA\\Migration.Tool.Source\\Migration.Tool.Source.csproj"
+              "D:\\ETGMigrationToolkit\\KVA\\Migration.Tool.Source\\Migration.Tool.Source.csproj": {
+                "projectPath": "D:\\ETGMigrationToolkit\\KVA\\Migration.Tool.Source\\Migration.Tool.Source.csproj"
               },
-              "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.KXP.Api\\Migration.Tool.KXP.Api.csproj": {
-                "projectPath": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.KXP.Api\\Migration.Tool.KXP.Api.csproj"
+              "D:\\ETGMigrationToolkit\\Migration.Tool.KXP.Api\\Migration.Tool.KXP.Api.csproj": {
+                "projectPath": "D:\\ETGMigrationToolkit\\Migration.Tool.KXP.Api\\Migration.Tool.KXP.Api.csproj"
               }
             }
           }
@@ -632,20 +632,20 @@
         }
       }
     },
-    "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.K11\\Migration.Tool.K11.csproj": {
+    "D:\\ETGMigrationToolkit\\Migration.Tool.K11\\Migration.Tool.K11.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.K11\\Migration.Tool.K11.csproj",
+        "projectUniqueName": "D:\\ETGMigrationToolkit\\Migration.Tool.K11\\Migration.Tool.K11.csproj",
         "projectName": "Migration.Tool.K11",
-        "projectPath": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.K11\\Migration.Tool.K11.csproj",
-        "packagesPath": "C:\\Users\\saksh\\.nuget\\packages\\",
-        "outputPath": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.K11\\obj\\",
+        "projectPath": "D:\\ETGMigrationToolkit\\Migration.Tool.K11\\Migration.Tool.K11.csproj",
+        "packagesPath": "C:\\Users\\dstne\\.nuget\\packages\\",
+        "outputPath": "D:\\ETGMigrationToolkit\\Migration.Tool.K11\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\saksh\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\dstne\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
@@ -662,8 +662,8 @@
             "framework": "net8.0",
             "targetAlias": "net8.0",
             "projectReferences": {
-              "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.Common\\Migration.Tool.Common.csproj": {
-                "projectPath": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.Common\\Migration.Tool.Common.csproj"
+              "D:\\ETGMigrationToolkit\\Migration.Tool.Common\\Migration.Tool.Common.csproj": {
+                "projectPath": "D:\\ETGMigrationToolkit\\Migration.Tool.Common\\Migration.Tool.Common.csproj"
               }
             }
           }
@@ -721,20 +721,20 @@
         }
       }
     },
-    "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.KX12\\Migration.Tool.KX12.csproj": {
+    "D:\\ETGMigrationToolkit\\Migration.Tool.KX12\\Migration.Tool.KX12.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.KX12\\Migration.Tool.KX12.csproj",
+        "projectUniqueName": "D:\\ETGMigrationToolkit\\Migration.Tool.KX12\\Migration.Tool.KX12.csproj",
         "projectName": "Migration.Tool.KX12",
-        "projectPath": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.KX12\\Migration.Tool.KX12.csproj",
-        "packagesPath": "C:\\Users\\saksh\\.nuget\\packages\\",
-        "outputPath": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.KX12\\obj\\",
+        "projectPath": "D:\\ETGMigrationToolkit\\Migration.Tool.KX12\\Migration.Tool.KX12.csproj",
+        "packagesPath": "C:\\Users\\dstne\\.nuget\\packages\\",
+        "outputPath": "D:\\ETGMigrationToolkit\\Migration.Tool.KX12\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\saksh\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\dstne\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
@@ -751,8 +751,8 @@
             "framework": "net8.0",
             "targetAlias": "net8.0",
             "projectReferences": {
-              "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.Common\\Migration.Tool.Common.csproj": {
-                "projectPath": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.Common\\Migration.Tool.Common.csproj"
+              "D:\\ETGMigrationToolkit\\Migration.Tool.Common\\Migration.Tool.Common.csproj": {
+                "projectPath": "D:\\ETGMigrationToolkit\\Migration.Tool.Common\\Migration.Tool.Common.csproj"
               }
             }
           }
@@ -810,20 +810,20 @@
         }
       }
     },
-    "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.KX13\\Migration.Tool.KX13.csproj": {
+    "D:\\ETGMigrationToolkit\\Migration.Tool.KX13\\Migration.Tool.KX13.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.KX13\\Migration.Tool.KX13.csproj",
+        "projectUniqueName": "D:\\ETGMigrationToolkit\\Migration.Tool.KX13\\Migration.Tool.KX13.csproj",
         "projectName": "Migration.Tool.KX13",
-        "projectPath": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.KX13\\Migration.Tool.KX13.csproj",
-        "packagesPath": "C:\\Users\\saksh\\.nuget\\packages\\",
-        "outputPath": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.KX13\\obj\\",
+        "projectPath": "D:\\ETGMigrationToolkit\\Migration.Tool.KX13\\Migration.Tool.KX13.csproj",
+        "packagesPath": "C:\\Users\\dstne\\.nuget\\packages\\",
+        "outputPath": "D:\\ETGMigrationToolkit\\Migration.Tool.KX13\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\saksh\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\dstne\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
@@ -840,8 +840,8 @@
             "framework": "net8.0",
             "targetAlias": "net8.0",
             "projectReferences": {
-              "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.Common\\Migration.Tool.Common.csproj": {
-                "projectPath": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.Common\\Migration.Tool.Common.csproj"
+              "D:\\ETGMigrationToolkit\\Migration.Tool.Common\\Migration.Tool.Common.csproj": {
+                "projectPath": "D:\\ETGMigrationToolkit\\Migration.Tool.Common\\Migration.Tool.Common.csproj"
               }
             }
           }
@@ -899,20 +899,20 @@
         }
       }
     },
-    "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.KXP.Api\\Migration.Tool.KXP.Api.csproj": {
+    "D:\\ETGMigrationToolkit\\Migration.Tool.KXP.Api\\Migration.Tool.KXP.Api.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.KXP.Api\\Migration.Tool.KXP.Api.csproj",
+        "projectUniqueName": "D:\\ETGMigrationToolkit\\Migration.Tool.KXP.Api\\Migration.Tool.KXP.Api.csproj",
         "projectName": "Migration.Tool.KXP.Api",
-        "projectPath": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.KXP.Api\\Migration.Tool.KXP.Api.csproj",
-        "packagesPath": "C:\\Users\\saksh\\.nuget\\packages\\",
-        "outputPath": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.KXP.Api\\obj\\",
+        "projectPath": "D:\\ETGMigrationToolkit\\Migration.Tool.KXP.Api\\Migration.Tool.KXP.Api.csproj",
+        "packagesPath": "C:\\Users\\dstne\\.nuget\\packages\\",
+        "outputPath": "D:\\ETGMigrationToolkit\\Migration.Tool.KXP.Api\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\saksh\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\dstne\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
@@ -929,8 +929,8 @@
             "framework": "net8.0",
             "targetAlias": "net8.0",
             "projectReferences": {
-              "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.Common\\Migration.Tool.Common.csproj": {
-                "projectPath": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.Common\\Migration.Tool.Common.csproj"
+              "D:\\ETGMigrationToolkit\\Migration.Tool.Common\\Migration.Tool.Common.csproj": {
+                "projectPath": "D:\\ETGMigrationToolkit\\Migration.Tool.Common\\Migration.Tool.Common.csproj"
               }
             }
           }
@@ -976,20 +976,20 @@
         }
       }
     },
-    "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.Tests\\Migration.Tool.Tests.csproj": {
+    "D:\\ETGMigrationToolkit\\Migration.Tool.Tests\\Migration.Tool.Tests.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.Tests\\Migration.Tool.Tests.csproj",
+        "projectUniqueName": "D:\\ETGMigrationToolkit\\Migration.Tool.Tests\\Migration.Tool.Tests.csproj",
         "projectName": "Migration.Tool.Tests",
-        "projectPath": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.Tests\\Migration.Tool.Tests.csproj",
-        "packagesPath": "C:\\Users\\saksh\\.nuget\\packages\\",
-        "outputPath": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.Tests\\obj\\",
+        "projectPath": "D:\\ETGMigrationToolkit\\Migration.Tool.Tests\\Migration.Tool.Tests.csproj",
+        "packagesPath": "C:\\Users\\dstne\\.nuget\\packages\\",
+        "outputPath": "D:\\ETGMigrationToolkit\\Migration.Tool.Tests\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\saksh\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\dstne\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
@@ -1006,11 +1006,11 @@
             "framework": "net8.0",
             "targetAlias": "net8.0",
             "projectReferences": {
-              "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.CLI\\Migration.Tool.CLI.csproj": {
-                "projectPath": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.CLI\\Migration.Tool.CLI.csproj"
+              "D:\\ETGMigrationToolkit\\Migration.Tool.CLI\\Migration.Tool.CLI.csproj": {
+                "projectPath": "D:\\ETGMigrationToolkit\\Migration.Tool.CLI\\Migration.Tool.CLI.csproj"
               },
-              "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.Common\\Migration.Tool.Common.csproj": {
-                "projectPath": "E:\\2026\\Projects\\KenticoMigrationToolkit\\Migration.Tool.Common\\Migration.Tool.Common.csproj"
+              "D:\\ETGMigrationToolkit\\Migration.Tool.Common\\Migration.Tool.Common.csproj": {
+                "projectPath": "D:\\ETGMigrationToolkit\\Migration.Tool.Common\\Migration.Tool.Common.csproj"
               }
             }
           }
